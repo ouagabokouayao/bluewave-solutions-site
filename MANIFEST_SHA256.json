@@ -66,8 +66,8 @@
   },
   {
     "path": "assets/css/premium.css",
-    "sha256": "e1c6dd5337ff1f5fcfb9a25fd6a44b7b725975721aa3cee9d090b4e5f892251f",
-    "bytes": 21148
+    "sha256": "c5420b7392e27403600f7383fb4e436539fba666f882e36918eaf29cf72ea1d8",
+    "bytes": 21610
   },
   {
     "path": "assets/css/style.css",
@@ -391,8 +391,8 @@
   },
   {
     "path": "index.html",
-    "sha256": "580eebe82439a0eaf0fb8c307d0ae11f127a010ba8755da734cf160755ccdce3",
-    "bytes": 18226
+    "sha256": "d856b1064a71c159e15e53f2152eb3c85bfcfd96c11243486ba917c27370bd8f",
+    "bytes": 18199
   },
   {
     "path": "media-intervention.html",
@@ -546,8 +546,8 @@
   },
   {
     "path": "quality/scripts/check_home_conservation.py",
-    "sha256": "81cf7db2f25ebf207cfed6a8cee9b7727c6cbaa2d53485f90fc43e87123c1947",
-    "bytes": 20193
+    "sha256": "c061db8ae4a5577a1c7a8271c67173eb439901667361c9f48704fd8255816193",
+    "bytes": 20231
   },
   {
     "path": "quality/scripts/check_preactivation.py",
