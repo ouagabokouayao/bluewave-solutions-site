@@ -431,8 +431,8 @@
   },
   {
     "path": "notes-demonstrateurs.html",
-    "sha256": "49b7915efc2f55623728a58f893eabdd129e0cb8d25c3f2cc5a7fa050bfd3e03",
-    "bytes": 3879
+    "sha256": "22bbd3f776ad54715f160729cc1712066ac103489eb64c4862c6698ee494bf60",
+    "bytes": 3786
   },
   {
     "path": "package-lock.json",
@@ -551,8 +551,8 @@
   },
   {
     "path": "quality/scripts/check_home_conservation.py",
-    "sha256": "5031e8b6fd161bbf8eb721f4ad8de2a81ffdda3ad906d7e014a522ebf11cfea3",
-    "bytes": 20164
+    "sha256": "e53e1a69fd81f005f4cfde6a2f532f97b9070e34e3b9dd5817d912f8b1911ae3",
+    "bytes": 20132
   },
   {
     "path": "quality/scripts/check_preactivation.py",
@@ -1001,7 +1001,7 @@
   },
   {
     "path": "solutions.html",
-    "sha256": "2082a5c5cd27205a7a0c9d5a5ae2a984cf91cc9af6b3bc93b7f377367817ec5f",
-    "bytes": 13299
+    "sha256": "5f7e800890ea3e88d9201032697234dd27e17386085db7c12b2aba33cc24ac94",
+    "bytes": 13251
   }
 ]
