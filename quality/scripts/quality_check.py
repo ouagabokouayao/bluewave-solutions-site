@@ -89,6 +89,9 @@ def main():
         if 'preuves-demonstrateurs.html' not in p.links:errors.append(f'{f.name}: lien Cas d’application absent')
         if 'actualites.html' not in p.links:errors.append(f'{f.name}: lien Actualités absent')
         if 'assets/js/automation.js' not in p.src:errors.append(f'{f.name}: couche automation absente')
+        # Aucune bascule automatique : elle casse le crawl de liens de la recette,
+        # et le vrai 301 relève du Worker en production.
+        if 'http-equiv="refresh"' in text:errors.append(f'{f.name}: bascule automatique interdite')
     # Canon commercial
     if not (ROOT/FAVICON).is_file():errors.append(f'favicon absent {FAVICON}')
     sol=(ROOT/'solutions.html').read_text(encoding='utf-8')
@@ -117,8 +120,11 @@ def main():
     # Les anciennes URL basculent vers leur destination et n'héberge aucun corpus.
     for page,target in REDIRECTED.items():
         text_=(ROOT/page).read_text(encoding='utf-8')
-        if f'<meta http-equiv="refresh" content="0;url={target}">' not in text_:errors.append(f'{page}: redirection absente')
-        if f'href="{target}"' not in text_:errors.append(f'{page}: lien de repli absent vers {target}')
+        # Redirection explicite : canonique vers la destination et lien visible.
+        # Pas de bascule automatique : elle casserait le crawl de liens de la
+        # recette, et le vrai 301 relève du Worker en production.
+        if f'href="{target}"' not in text_:errors.append(f'{page}: lien de redirection absent vers {target}')
+        if 'Page déplacée' not in text_:errors.append(f'{page}: mention de page déplacée absente')
         if 'class="media-card"' in text_ or 'data-activites-grid' in text_:errors.append(f'{page}: corpus hébergé sur une redirection')
     # Corpus des visualisations : dix visuels et visionneuse, sur Cas d'application.
     if cases.count('class="media-card"')!=len(MEDIA_ASSETS):errors.append(f'{CASES_PAGE}: corpus incomplet')
@@ -373,7 +379,7 @@ def main():
     # Portée volontairement limitée : le lien vers le site personnel du fondateur sur
     # a-propos.html est un élément canonique préexistant, vérifié plus haut, et reste légitime.
     served=[ROOT/'assets/js/activites-bluewave.js',ROOT/'assets/css/activites-bluewave.css',ACT_DATA]
-    mediatheque_blob='\n'.join([act_page,cases]+[f.read_text(encoding='utf-8') for f in served if f.is_file()])
+    mediatheque_blob='\n'.join([act_page,cases]+[text_ for _,text_ in OTHER_PAGES]+[f.read_text(encoding='utf-8') for f in served if f.is_file()])
     for marker in OBY_FORBIDDEN:
         if marker.casefold() in mediatheque_blob.casefold():errors.append(f'Médiathèque: résidu du corpus personnel {marker}')
     for path in (ROOT/'assets/img').rglob('*'):

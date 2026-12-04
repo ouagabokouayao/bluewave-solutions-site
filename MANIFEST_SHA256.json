@@ -50,6 +50,11 @@
     "bytes": 7145
   },
   {
+    "path": "accueil.html",
+    "sha256": "7c7a3f220c8e29b5ea2b48563d47027c10d737f13b4853637b59cd70d7c8dd94",
+    "bytes": 3744
+  },
+  {
     "path": "actualites.html",
     "sha256": "e144d19166cb8a0b2c60550796ddef8fbeea790f6a2a7b8d0ab6200c09c1fee2",
     "bytes": 8931
@@ -341,8 +346,8 @@
   },
   {
     "path": "contact.html",
-    "sha256": "2af022e6fb312367ed77b370f5b59caa438a579cefef599f609da69b5fd1514a",
-    "bytes": 4074
+    "sha256": "ba265d40243a59b0e970fe0475e96c5a5528326f28461867b4d6308233b65c88",
+    "bytes": 4006
   },
   {
     "path": "data/actualites-curation.json",
@@ -381,8 +386,8 @@
   },
   {
     "path": "domaines.html",
-    "sha256": "a31d9db10bab6f232267f331bea9dae6783a95d75cefc9d33e2edf72ae9ce139",
-    "bytes": 3985
+    "sha256": "cd26baf470ee9999dc120b093da223115216eabd7e5cd0391f5d34096a8ed4d1",
+    "bytes": 3927
   },
   {
     "path": "formation.html",
@@ -391,8 +396,8 @@
   },
   {
     "path": "index.html",
-    "sha256": "d856b1064a71c159e15e53f2152eb3c85bfcfd96c11243486ba917c27370bd8f",
-    "bytes": 18199
+    "sha256": "0bb1b08efc2344c64990a9d64a2bd981fed174035298282ecc837934639ac4b1",
+    "bytes": 19055
   },
   {
     "path": "media-intervention.html",
@@ -401,18 +406,18 @@
   },
   {
     "path": "mediatheque-activites.html",
-    "sha256": "caf66d9a657511f1e2b6d3b6793179941cf86315f2d97aae99837d46394898c6",
-    "bytes": 3972
+    "sha256": "2050c012aad6d143cc4791063433f6819c15e9d7204843af561f58e131dcb959",
+    "bytes": 3913
   },
   {
     "path": "mediatheque-visualisations.html",
-    "sha256": "06aafef679d47770624919e79fd1fb27a6dba6d28014e4654aeda57879a5dedc",
-    "bytes": 4029
+    "sha256": "06cb27649402967a7e80e5efd5637a2ba94d86e124c1997f5d79ae5c2a200f62",
+    "bytes": 3958
   },
   {
     "path": "mediatheque.html",
-    "sha256": "4d44e8db95241989e5f69232cc422ef9af5f9f6e56bafbb8802ae8077e42e392",
-    "bytes": 4436
+    "sha256": "e45482248b45ec33501d4c0115de635d5a746f48079643d5b350a8e1d5cf4343",
+    "bytes": 4365
   },
   {
     "path": "mentions-legales.html",
@@ -426,8 +431,8 @@
   },
   {
     "path": "notes-demonstrateurs.html",
-    "sha256": "8b66c7da12bd4730f1baca0afa7ffe90429fa39f9f2a5c29d7de6b23df7e68f6",
-    "bytes": 3950
+    "sha256": "49b7915efc2f55623728a58f893eabdd129e0cb8d25c3f2cc5a7fa050bfd3e03",
+    "bytes": 3879
   },
   {
     "path": "package-lock.json",
@@ -546,8 +551,8 @@
   },
   {
     "path": "quality/scripts/check_home_conservation.py",
-    "sha256": "c061db8ae4a5577a1c7a8271c67173eb439901667361c9f48704fd8255816193",
-    "bytes": 20231
+    "sha256": "5031e8b6fd161bbf8eb721f4ad8de2a81ffdda3ad906d7e014a522ebf11cfea3",
+    "bytes": 20164
   },
   {
     "path": "quality/scripts/check_preactivation.py",
@@ -566,8 +571,8 @@
   },
   {
     "path": "quality/scripts/quality_check.py",
-    "sha256": "56d16aa7c023d81c101826899d2167b8203ddcf8912e41d9f8ac08c0ac18023f",
-    "bytes": 52572
+    "sha256": "b1b97faf1eb8fced4551ea689c837ac4486023dcb9fc80f4017e29cc0f05c5b1",
+    "bytes": 53057
   },
   {
     "path": "quality/scripts/radar_check.py",
@@ -586,8 +591,8 @@
   },
   {
     "path": "quality/scripts/update_manifest.py",
-    "sha256": "e86fa28d04785e23377ed447adacd9a20ea141654ca5868ddd74d0de5f3ec7e0",
-    "bytes": 5133
+    "sha256": "6370dcb6a781639da29e0af48269ad5eceb8728eba3c1e8296d7c8977912ddaa",
+    "bytes": 5153
   },
   {
     "path": "quality/scripts/verify_manifest.py",
@@ -991,8 +996,8 @@
   },
   {
     "path": "services.html",
-    "sha256": "dd735f8a8d322baf90461fb1e5dc7a8fda787ea27736a1dc3f6407b8e7dce58c",
-    "bytes": 3847
+    "sha256": "356c8844f6d71dcc123f758ab10e6298d149fd22d98653fdd20435b30ae5a52c",
+    "bytes": 3789
   },
   {
     "path": "solutions.html",
