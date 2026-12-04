@@ -424,3 +424,14 @@ summary:focus-visible,[tabindex]:focus-visible{
 
 /* Une adresse insécable ne doit pas élargir la page sur un écran étroit. */
 a[href^="mailto:"]{overflow-wrap:anywhere}
+
+/* Cibles tactiles portées à 44px (WCAG 2.1 AAA 2.5.5) sans modifier la
+   typographie : seule la zone cliquable grandit, le texte reste à sa place. */
+.site-header .nav-links a,
+.topbar .desktop-nav a,
+.topbar .mobile-nav a,
+.site-footer nav a{
+  min-height:44px;
+  display:inline-flex;
+  align-items:center;
+}
