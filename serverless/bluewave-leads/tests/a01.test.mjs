@@ -105,7 +105,10 @@ test('A01 E2E : 201 PARTIAL_FAILURE, DRY RUN puis reprise de notification seule'
     assert.equal(row.delivery_status,'PARTIAL_FAILURE');assert.equal(row.ack_status,'OK');
     assert.deepEqual((await replayDelivery(leads,row.id)).steps,['internal_notification']);
     let replays=0;
-    const opts={environment:env,logger,dryRun:false,fetchImpl:async()=>{replays++;return new Response('{}',{status:201});}};
+    // L'horloge est figée pour la reprise comme pour le handler : sans cela la
+    // demande, créée au stamp, sort de la fenêtre de rétention dès que le temps
+    // réel passe, et la reprise refuse à juste titre de la rejouer.
+    const opts={environment:env,logger,dryRun:false,now:()=>new Date(stamp),fetchImpl:async()=>{replays++;return new Response('{}',{status:201});}};
     assert.equal((await replayDelivery(leads,row.id,opts)).delivery_status,'DELIVERED');
     await replayDelivery(leads,row.id,opts);assert.equal(replays,1);
   });

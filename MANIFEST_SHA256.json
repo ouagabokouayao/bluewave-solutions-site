@@ -546,8 +546,8 @@
   },
   {
     "path": "quality/scripts/check_home_conservation.py",
-    "sha256": "d06613c1bbab0a904535e53700f3baea0f9bc0a383d165376889b3cbec52b2c2",
-    "bytes": 20136
+    "sha256": "81cf7db2f25ebf207cfed6a8cee9b7727c6cbaa2d53485f90fc43e87123c1947",
+    "bytes": 20193
   },
   {
     "path": "quality/scripts/check_preactivation.py",
@@ -766,8 +766,8 @@
   },
   {
     "path": "serverless/bluewave-leads/tests/a01.test.mjs",
-    "sha256": "854b349e04033a0c7ff4964b76baee7ac38eeb093add6c219de207c4048c24a9",
-    "bytes": 27598
+    "sha256": "72d82b8a5adbd5fa46b23cd5092b840eda68ce8bd2ff2c83f9451234c409b870",
+    "bytes": 27860
   },
   {
     "path": "serverless/bluewave-leads/tests/browser-contract.test.mjs",
