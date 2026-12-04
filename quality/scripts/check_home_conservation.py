@@ -81,34 +81,34 @@ AUTHORIZED_VERSIONS = {
         'Issue inconnue chez Brevo'),
     'serverless/bluewave-leads/.env.example': ('2fff0663e6764bfd77b431d32a3b6d5d59335efa8bcd1f2303ee0f88cd6d3246',
         'Lettre de veille : jetons opaques, usage unique en base, retrait exécuté'),
-    'services.html': ('795c24d1722a8c9b9bbe9e4b009462e4a87609faa46acda1b5d492b30436acfe',
-        'V3-FIN : textes visiteur, navigation, images et veille'),
-    'preuves-demonstrateurs.html': ('e13de1057ce05a562c493279dc1d0511ac4e86def2ffcd293288a2ea71fa5026',
-        'V3-FIN : textes visiteur, navigation, images et veille'),
-    'notes-demonstrateurs.html': ('d20ec17e43b969bddcd2478b862912220a463327da4aa3ac42fc647221e66ea6',
-        'V3-FIN : textes visiteur, navigation, images et veille'),
-    'methode.html': ('7b7b62497b6146716506ef9d032519a7037110d85311b2a8036d4dbc554eae86',
-        'V3-FIN : textes visiteur, navigation, images et veille'),
-    'mediatheque.html': ('95c05c0f858fdd3138c52a0a91ca50c7636fb436df5b5a19fffbcc7a43adeea0',
-        'V3-FIN : textes visiteur, navigation, images et veille'),
-    'mediatheque-visualisations.html': ('178cbd1d68bc463bc52e57aad3a4bf52801ca11fadd6ef964aaaf4bd376321fa',
-        'V3-FIN : textes visiteur, navigation, images et veille'),
-    'mediatheque-activites.html': ('1f96f54d0e73ac26270413f960c21daf80cca31d6b636581c26810cc9291a4dd',
-        'V3-FIN : accessibilité et performance de l’accueil'),
-    'media-intervention.html': ('39b6186c64d08fc08aa587967bb0ebd2ac9393b89291ae0482ef34126123ac78',
-        'V3-FIN : textes visiteur, navigation, images et veille'),
-    'domaines.html': ('2aaf8f571143faf41a78c18c04828603f843addc4988337a0c9cf3c624ad8812',
-        'V3-FIN : textes visiteur, navigation, images et veille'),
-    'contact.html': ('3a0e36c6b0f2b316cc4aabfe0bf8b94c85e416a7bbf9e5986688d236e1c42c32',
-        'V3-FIN : textes visiteur, navigation, images et veille'),
+    'services.html': ('356c8844f6d71dcc123f758ab10e6298d149fd22d98653fdd20435b30ae5a52c',
+        'Refonte 2026-12 : ancienne URL conservée en redirection explicite'),
+    'preuves-demonstrateurs.html': ('2ae70901e911abbfa058d6f005536f2f538d9d502b17569282d806e3ff929943',
+        'Refonte 2026-12 : architecture simplifiée, intitulés naturels et densité rédactionnelle réduite'),
+    'notes-demonstrateurs.html': ('22bbd3f776ad54715f160729cc1712066ac103489eb64c4862c6698ee494bf60',
+        'Refonte 2026-12 : titres raccourcis, aucun mot insécable à 320 px'),
+    'methode.html': ('919044960da3805d7c12779bfb46c000737ccc42ce65aa518f565a8d7db5dd57',
+        'Refonte 2026-12 : architecture simplifiée, intitulés naturels et densité rédactionnelle réduite'),
+    'mediatheque.html': ('e45482248b45ec33501d4c0115de635d5a746f48079643d5b350a8e1d5cf4343',
+        'Refonte 2026-12 : ancienne URL conservée en redirection explicite'),
+    'mediatheque-visualisations.html': ('06cb27649402967a7e80e5efd5637a2ba94d86e124c1997f5d79ae5c2a200f62',
+        'Refonte 2026-12 : ancienne URL conservée en redirection explicite'),
+    'mediatheque-activites.html': ('2050c012aad6d143cc4791063433f6819c15e9d7204843af561f58e131dcb959',
+        'Refonte 2026-12 : ancienne URL conservée en redirection explicite'),
+    'media-intervention.html': ('c431d9d626530b80a297b267af8dc57ae86395a92c99d9d6923cb8a26495fe7c',
+        'Refonte 2026-12 : architecture simplifiée, intitulés naturels et densité rédactionnelle réduite'),
+    'domaines.html': ('cd26baf470ee9999dc120b093da223115216eabd7e5cd0391f5d34096a8ed4d1',
+        'Refonte 2026-12 : ancienne URL conservée en redirection explicite'),
+    'contact.html': ('ba265d40243a59b0e970fe0475e96c5a5528326f28461867b4d6308233b65c88',
+        'Refonte 2026-12 : ancienne URL conservée en redirection explicite'),
     'assets/js/actualites.js': ('eee659f0aeb4ceebc0fdf7c2057d92ba67f8b7a6b3f1930acff45209f8f97dbd',
         'V3-FIN : textes visiteur, navigation, images et veille'),
-    'a-propos.html': ('72de8126d6a27ae17fc3d57aeb618e3d208afd199dfcb5e5735addeb0fa38343',
-        'V3-FIN : textes visiteur, navigation, images et veille'),
-    '404.html': ('e39d0291ca7dddcc4859e7fe83e84126039e43bd3f7790a8d00cff459ae53c0a',
-        'V3-FIN : textes visiteur, navigation, images et veille'),
-    'quality/scripts/quality_check.py': ('21d7af03774e979da08d4fdf9219654f330a58d17378a0eb30d9760b28a6139d',
-        'PR 23 : preuves internes retirées du dépôt public'),
+    'a-propos.html': ('9397d9129ba165dbdbf156942475b47499b0744e4158da31331ed8915024b50a',
+        'Refonte 2026-12 : architecture simplifiée, intitulés naturels et densité rédactionnelle réduite'),
+    '404.html': ('50832a220ed2f72fbf1daf6b4b81f41d2d52ae668f124e0a523d4e5c116dabaa',
+        'Refonte 2026-12 : architecture simplifiée, intitulés naturels et densité rédactionnelle réduite'),
+    'quality/scripts/quality_check.py': ('b1b97faf1eb8fced4551ea689c837ac4486023dcb9fc80f4017e29cc0f05c5b1',
+        'Refonte 2026-12 : contrôles des corpus relocalisés, redirections explicites, bascule automatique interdite'),
     'assets/js/lead-schema.js': ('06640eb09919da8eaaa152852cbaad046c8a46de37eb71f80b70d359081d64a2',
         'W14 : contrat navigateur-serveur et perte de réponse'),
     'serverless/cloudflare/worker.mjs': ('d66fcfd8994a548b0b956d1453ec418fc94f85a142651847404f957e22e84b53',
@@ -127,8 +127,8 @@ AUTHORIZED_VERSIONS = {
         'Cas W14 panne D1 avec la garde réelle'),
     'serverless/bluewave-leads/tests/handler.test.mjs': ('af15fd238f936477612fe41c9e3f63213e24d84de151a0a69f49d87440d1f46f',
         'Idempotence durable des demandes'),
-    'serverless/bluewave-leads/tests/a01.test.mjs': ('854b349e04033a0c7ff4964b76baee7ac38eeb093add6c219de207c4048c24a9',
-        'Issue inconnue chez Brevo'),
+    'serverless/bluewave-leads/tests/a01.test.mjs': ('72d82b8a5adbd5fa46b23cd5092b840eda68ce8bd2ff2c83f9451234c409b870',
+        'Reprise A01 : horloge figée, le test ne dépend plus de la date de son exécution'),
     'serverless/bluewave-leads/replay.mjs': ('3a8e5892347bed2cbcdbe02a39a4f83922ba668abf7224f802eaa1adcafa5886',
         'Issue inconnue chez Brevo'),
     'serverless/bluewave-leads/lead-store.mjs': ('2a6a47fa7a19f8fa1fac1253fa85dfaa537e78db54c9d3a3ae5d4403be291fcb',
@@ -137,14 +137,14 @@ AUTHORIZED_VERSIONS = {
         'Issue inconnue chez Brevo'),
     'quality/scripts/render_production_wrangler.py': ('8ce33e4972c270b207fe4c661d4444338531dea76e7ba3ca9a1045c782b17330',
         'Lettre de veille : page dédiée sous option de build'),
-    'actualites.html': ('827969d36c4026a3fdf6fe0cd0f28b742fb6f09e50da2aa7ef5e5490805b8dfb',
-        'Textes de 02 pour BlueWave Perspectives'),
-    'politique-confidentialite.html': ('13f525b3bcba3d91c9552bb1e8eeec4488332d0d37a85cc68721612ab4533b05',
-        'V3-FIN : textes visiteur, navigation, images et veille'),
-    'mentions-legales.html': ('5b8185ef10b06aba6c30490e294c3b9eb9e2e00079effda26cf131a80120aaa7',
-        'V3-FIN : textes visiteur, navigation, images et veille'),
-    'solutions.html': ('6ef6d1bd85a6e49f0a0fae9ba33dfdb0316cfb18dae782d591bee4d93470aa4c',
-        'V3-FIN : textes visiteur, navigation, images et veille'),
+    'actualites.html': ('e144d19166cb8a0b2c60550796ddef8fbeea790f6a2a7b8d0ab6200c09c1fee2',
+        'Refonte 2026-12 : architecture simplifiée, intitulés naturels et densité rédactionnelle réduite'),
+    'politique-confidentialite.html': ('9ed7446f8e503113e2c670137967cef69ae68246e103998a27ad8947f37dca23',
+        'Refonte 2026-12 : architecture simplifiée, intitulés naturels et densité rédactionnelle réduite'),
+    'mentions-legales.html': ('b1d2194d4a4b545f1d2406ae48aa39e2342f59de7f52c69722f651fbb45af994',
+        'Refonte 2026-12 : architecture simplifiée, intitulés naturels et densité rédactionnelle réduite'),
+    'solutions.html': ('5f7e800890ea3e88d9201032697234dd27e17386085db7c12b2aba33cc24ac94',
+        'Refonte 2026-12 : titres raccourcis, aucun mot insécable à 320 px'),
     'quality/scripts/build_dist.py': ('f5c2c1bfe334dad6bbe5b0e11cb8f3650c9fe21799ec59fb76b3945468aebe7c',
         '02-E11 : seules les pages suivies par Git entrent dans le site servi'),
     'serverless/cloudflare/PRODUCTION.md': ('b577f0e969e9be31a200c514b23193a7e32b3046200d3d3dc266551ad3dd2984',
@@ -153,27 +153,40 @@ AUTHORIZED_VERSIONS = {
         '02-E11 : veille actualisée le 16/10/2026 par le collecteur existant (sources vérifiées)'),
     'data/actualites-status.json': ('5f1422c2ac5e4abf2f21ecb736cb22402265f5bd6ce253edeac3c387b239f377',
         '02-E11 : état de la veille du 16/10/2026'),
-    'assets/css/premium.css': ('04d3cd4a77f3572000b774940b4abc55aaebe23e3b13f9369fb8578a410e7790',
-        'V3-FIN : adresse insécable sur écran étroit'),
+    'assets/css/premium.css': ('c5420b7392e27403600f7383fb4e436539fba666f882e36918eaf29cf72ea1d8',
+        'Refonte 2026-12 : cibles tactiles 44px et rangée des clientèles lisible sur fond clair'),
     'assets/js/automation.js': ('d77a3fad2165b8c4aea1dd27845de09a6e667380f4eb85cc280d53fd861b85ce',
         'Idempotence durable des demandes'),
     'assets/js/qualifier.js': ('665d345fda61c0373462c4dc724cefcc97979ed29250b8942e9e17f2b426f1b7',
         'W14 : contrat navigateur-serveur et perte de réponse'),
-    'quality/scripts/build_production_dist.py': ('67569f0d651d965ea5fec90b233d5a6065852d8333f911f420e8ae6c7883cf89',
-        'Préparation profil A : DNS, messagerie, Perspectives, radar'),
-    'quality/tests/test_production.py': ('7cdfe8d7b669720ef37753c3de330b521dfdc0d3519bd63ad518a33ed7904e95',
-        'Textes de 02 pour BlueWave Perspectives'),
-    'projet.html': ('4c8232abb6d976005ad59d2d6aeb24f2fed07cf0b4da355c89a53a9742fff3ef',
-        'V3-FIN : textes visiteur, navigation, images et veille'),
-    'collaboration.html': ('00977fa92ac111557cb62e465068f34413937da3eaa3faf09c49fd059189351c',
-        'V3-FIN : textes visiteur, navigation, images et veille'),
-    'formation.html': ('066266a9f2a12fa7c2f14b991b042b8a54a033aa5538898231c730eb0cffd98d',
-        'V3-FIN : textes visiteur, navigation, images et veille'),
-    'qualifier-un-besoin.html': ('aa811f1a73e78b376c500c8689e3eae6c06bb2784a6ebec8633ebec4cb8569a0',
-        'V3-FIN : accessibilité et performance de l’accueil'),
+    'quality/scripts/build_production_dist.py': ('3eea861d325793112108918a7eba463ec801164db5a6b7bccd5ffd0ab062323e',
+        'Refonte 2026-12 : surface servie portée à 22 pages (accueil.html en redirection)'),
+    'quality/tests/test_production.py': ('75282558719eb97644c3bedd11ab227b165d2a7784e60655f084a812171a474d',
+        'Refonte 2026-12 : comptages de pages et d’adresses canoniques alignés sur la nouvelle surface'),
+    'projet.html': ('3ac17d6901c8665622c712cb70c61bd3946de32a4b1ba7fa7e3a1845446d5c52',
+        'Refonte 2026-12 : architecture simplifiée, intitulés naturels et densité rédactionnelle réduite'),
+    'collaboration.html': ('0c6b3714c0ea9a777e58c29f2b95bc1bdf8287be654b4f1a9871beef1b5816aa',
+        'Refonte 2026-12 : architecture simplifiée, intitulés naturels et densité rédactionnelle réduite'),
+    'formation.html': ('48e0448e79261e2a5edcfa9b2f2c536b6abc77085b266418e05d6be07c262127',
+        'Refonte 2026-12 : architecture simplifiée, intitulés naturels et densité rédactionnelle réduite'),
+    'qualifier-un-besoin.html': ('5872e56cb87be9e9b01f1a90d145b1fc4be8bc964d20c7e38eec174efeccc8c9',
+        'Refonte 2026-12 : architecture simplifiée, intitulés naturels et densité rédactionnelle réduite'),
     'assets/js/journey-form.js': ('49ede1e58599668e55ccf269a70ceb3b6f630baa7fa17761947240020d9b8e0d',
         'W14 : contrat navigateur-serveur et perte de réponse'),
 }
+# Retraits de liens d'accueil autorisés (refonte architecturale 2026-12) : chaque
+# lien disparu de l'accueil est nommé ici avec son motif. Tout autre lien perdu
+# reste une erreur : la garde conserve sa force, une évolution assumée s'inscrit.
+AUTHORIZED_HOME_LINK_REMOVALS = {
+    'mediatheque.html':
+        'Médiathèque dissoute : visualisations regroupées dans Cas d’application, activités dans '
+        'Actualités & perspectives ; les trois anciennes URL restent servies en redirection',
+    'preuves-demonstrateurs.html#sfn':
+        'Démonstrateur SfN remplacé par les cas illustratifs TPM et SUEZ ; les trois cas sont ancrés '
+        '#tpm, #suez et #port-lagune, et la situation SfN reste une entrée du formulaire',
+}
+
+
 def outside_news_status(content):
     if len(STATUS_BLOCK.findall(content)) != 1:
         raise ValueError('Bloc renderStatus absent ou ambigu')
@@ -224,7 +237,9 @@ def main():
             else: preserved.append(path)
     old=Page(); old.feed(git('show',BASE+':index.html').decode())
     now=Page(); now.feed((ROOT/'index.html').read_text())
-    for link in sorted(old.links-now.links): errors.append('Lien accueil perdu : '+link)
+    for link in sorted(old.links-now.links):
+        if link in AUTHORIZED_HOME_LINK_REMOVALS: authorized.append(f'lien accueil {link}: '+AUTHORIZED_HOME_LINK_REMOVALS[link])
+        else: errors.append('Lien accueil perdu : '+link)
     for script in sorted(old.scripts-now.scripts): errors.append('Script accueil perdu : '+script)
     expected={'diagnostic-strategique','vulnerabilite-cotiere','gouvernance-acteurs','structuration-projet','formation-capacites','note-strategique','atelier-cadrage'}
     if now.offers!=expected: errors.append('Sept entrées commerciales non canoniques')
@@ -238,7 +253,7 @@ def main():
             if u.fragment and target.suffix=='.html':
                 dest=Page();dest.feed(target.read_text())
                 if unquote(u.fragment) not in dest.ids: errors.append(f'{page.name}: ancre absente {link}')
-    result={'status':'FAIL' if errors else 'PASS','base':BASE,'baseline_files':len(paths),'unchanged_baseline_files':len(preserved),'unchanged_pages':len([x for x in preserved if x.endswith('.html')]),'authorized_modifications':authorized,'old_home_links_preserved':len(old.links-now.links)==0,'old_home_scripts_preserved':len(old.scripts-now.scripts)==0,'canonical_offers':sorted(now.offers),'errors':errors}
+    result={'status':'FAIL' if errors else 'PASS','base':BASE,'baseline_files':len(paths),'unchanged_baseline_files':len(preserved),'unchanged_pages':len([x for x in preserved if x.endswith('.html')]),'authorized_modifications':authorized,'old_home_links_preserved':len(old.links-now.links-set(AUTHORIZED_HOME_LINK_REMOVALS))==0,'old_home_scripts_preserved':len(old.scripts-now.scripts)==0,'canonical_offers':sorted(now.offers),'errors':errors}
     print(json.dumps(result,ensure_ascii=False,indent=2))
     return bool(errors)
 if __name__=='__main__': raise SystemExit(main())

@@ -35,7 +35,9 @@ class ProductionProfile(unittest.TestCase):
         self.assertNotIn('sitemap.xml', [p.name for p in out.iterdir()])
         self.assertEqual(json.loads((out / 'data/automation-config.json').read_text())['lead_endpoint'], None)
         self.assertFalse(json.loads((out / 'data/analytics-config.json').read_text())['enabled'])
-        self.assertEqual(len(list(out.glob('*.html'))), 22)
+        # 22 pages racine depuis la refonte 2026-12 (accueil.html en redirection),
+        # plus la page dédiée de la lettre de veille générée par le build.
+        self.assertEqual(len(list(out.glob('*.html'))), 23)
         self.assertIn('noindex, nofollow', (out / 'index.html').read_text())
 
     def test_privacy_recipients_are_factual(self):
@@ -125,7 +127,9 @@ class ProductionProfile(unittest.TestCase):
     def test_open_profile_is_canonical_and_minimal(self):
         module.build(indexable=True, leads=True, events=True, token='a'*32, campaigns=['salon_2026'], privacy_simulation=True)
         out = module.OUT
-        self.assertEqual(len(list(out.glob('*.html'))), 22)
+        # 22 pages racine depuis la refonte 2026-12 (accueil.html en redirection),
+        # plus la page dédiée de la lettre de veille générée par le build.
+        self.assertEqual(len(list(out.glob('*.html'))), 23)
         for page in out.glob('*.html'):
             if page.name == module.NEWSLETTER_PAGE:
                 continue
@@ -150,9 +154,12 @@ class ProductionProfile(unittest.TestCase):
         sitemap = (out / 'sitemap.xml').read_text()
         self.assertNotIn('404.html', sitemap)
         urls = re.findall(r'<loc>(.*?)</loc>', sitemap)
-        self.assertEqual(len(urls), 16)
+        # 13 adresses canoniques depuis la refonte 2026-12 : les anciennes URL
+        # pointent la canonique de leur destination et ne s'ajoutent donc pas.
+        self.assertEqual(len(urls), 13)
         self.assertEqual(len(urls), len(set(urls)))
-        for alias in ('contact', 'domaines', 'notes-demonstrateurs', 'services'):
+        for alias in ('contact', 'domaines', 'notes-demonstrateurs', 'services', 'accueil',
+                      'mediatheque', 'mediatheque-visualisations', 'mediatheque-activites'):
             self.assertNotIn(f'{module.ORIGIN}/{alias}.html', urls)
         self.assertIn(f'{module.ORIGIN}/', urls)
         self.assertNotIn(f'{module.ORIGIN}/index.html', urls)

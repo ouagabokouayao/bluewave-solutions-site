@@ -16,6 +16,7 @@ CRITICAL_FILES = [
     "404.html",
     "README.md",
     "a-propos.html",
+    "accueil.html",
     "actualites.html",
     "contact.html",
     "collaboration.html",

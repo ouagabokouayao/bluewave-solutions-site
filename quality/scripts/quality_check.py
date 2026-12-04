@@ -86,9 +86,12 @@ def main():
         for raw in p.links+p.src:
             target=local_target(f,raw)
             if target is not None and not target.exists():errors.append(f'{f.name}: lien/ressource locale absente {raw}')
-        if 'mediatheque.html' not in p.links:errors.append(f'{f.name}: lien Médiathèque absent')
+        if 'preuves-demonstrateurs.html' not in p.links:errors.append(f'{f.name}: lien Cas d’application absent')
         if 'actualites.html' not in p.links:errors.append(f'{f.name}: lien Actualités absent')
         if 'assets/js/automation.js' not in p.src:errors.append(f'{f.name}: couche automation absente')
+        # Aucune bascule automatique : elle casse le crawl de liens de la recette,
+        # et le vrai 301 relève du Worker en production.
+        if 'http-equiv="refresh"' in text:errors.append(f'{f.name}: bascule automatique interdite')
     # Canon commercial
     if not (ROOT/FAVICON).is_file():errors.append(f'favicon absent {FAVICON}')
     sol=(ROOT/'solutions.html').read_text(encoding='utf-8')
@@ -99,41 +102,57 @@ def main():
       'Structuration de projets maritimes, littoraux ou d’économie bleue',
       'Formation et renforcement des capacités','Note stratégique BlueWave','Atelier de cadrage BlueWave']:
         if name not in sol:errors.append(f'solutions.html: canon absent {name}')
-    # Médiathèque : un hub et deux corpus distincts.
-    # mediatheque.html oriente ; mediatheque-visualisations.html porte les dix visuels
-    # et la visionneuse ; mediatheque-activites.html porte le corpus des activités.
-    HUB_PAGE='mediatheque.html'
-    VIS_PAGE='mediatheque-visualisations.html'
-    ACT_PAGE='mediatheque-activites.html'
-    hub=(ROOT/HUB_PAGE).read_text(encoding='utf-8')
-    media=(ROOT/VIS_PAGE).read_text(encoding='utf-8')
-    act_page=(ROOT/ACT_PAGE).read_text(encoding='utf-8')
-    for page,text_ in ((HUB_PAGE,hub),(VIS_PAGE,media),(ACT_PAGE,act_page)):
-        canonical=f'https://ouagabokouayao.github.io/bluewave-solutions-site/{page}'
+    # Corpus regroupés (refonte architecturale) : les dix visualisations et la
+    # visionneuse sont portées par Cas d'application, le corpus des activités par
+    # Actualités & perspectives. Les trois anciennes URL de la Médiathèque restent
+    # servies, en redirection, et ne doivent héberger aucun corpus.
+    CASES_PAGE='preuves-demonstrateurs.html'
+    NEWS='actualites.html'
+    REDIRECTED={'mediatheque.html':CASES_PAGE,'mediatheque-visualisations.html':CASES_PAGE,
+                'mediatheque-activites.html':NEWS}
+    cases=(ROOT/CASES_PAGE).read_text(encoding='utf-8')
+    act_page=(ROOT/NEWS).read_text(encoding='utf-8')
+    for page in (CASES_PAGE,NEWS,*REDIRECTED):
+        text_=(ROOT/page).read_text(encoding='utf-8')
+        canonical=f'https://ouagabokouayao.github.io/bluewave-solutions-site/{REDIRECTED.get(page,page)}'
         if f'<link rel="canonical" href="{canonical}">' not in text_:errors.append(f'{page}: canonical incorrecte')
         if f'<meta property="og:url" content="{canonical}">' not in text_:errors.append(f'{page}: og:url incorrecte')
-    # Le hub oriente vers les deux corpus et n'en héberge aucun.
-    for target in (VIS_PAGE,ACT_PAGE):
-        if f'href="{target}"' not in hub:errors.append(f'{HUB_PAGE}: lien vers {target} absent')
-    if 'class="media-card"' in hub:errors.append(f'{HUB_PAGE}: corpus visualisations hébergé sur le hub')
-    if 'data-activites-grid' in hub:errors.append(f'{HUB_PAGE}: corpus activités hébergé sur le hub')
-    # Liens réciproques entre les deux sous-pages.
-    if f'href="{ACT_PAGE}"' not in media:errors.append(f'{VIS_PAGE}: lien réciproque absent')
-    if f'href="{VIS_PAGE}"' not in act_page:errors.append(f'{ACT_PAGE}: lien réciproque absent')
-    for page,text_ in ((VIS_PAGE,media),(ACT_PAGE,act_page)):
-        if f'href="{HUB_PAGE}"' not in text_:errors.append(f'{page}: retour Médiathèque absent')
-    # Corpus des visualisations : dix visuels et visionneuse, sur la sous-page dédiée.
-    if media.count('class="media-card"')!=len(MEDIA_ASSETS):errors.append(f'{VIS_PAGE}: corpus incomplet')
+    # Les anciennes URL basculent vers leur destination et n'héberge aucun corpus.
+    for page,target in REDIRECTED.items():
+        text_=(ROOT/page).read_text(encoding='utf-8')
+        # Redirection explicite : canonique vers la destination et lien visible.
+        # Pas de bascule automatique : elle casserait le crawl de liens de la
+        # recette, et le vrai 301 relève du Worker en production.
+        if f'href="{target}"' not in text_:errors.append(f'{page}: lien de redirection absent vers {target}')
+        if 'Page déplacée' not in text_:errors.append(f'{page}: mention de page déplacée absente')
+        if 'class="media-card"' in text_ or 'data-activites-grid' in text_:errors.append(f'{page}: corpus hébergé sur une redirection')
+    # Corpus des visualisations : dix visuels et visionneuse, sur Cas d'application.
+    if cases.count('class="media-card"')!=len(MEDIA_ASSETS):errors.append(f'{CASES_PAGE}: corpus incomplet')
     for asset in MEDIA_ASSETS:
-        if asset not in media:errors.append(f'{VIS_PAGE}: visuel absent {asset}')
-    if '<dialog ' not in media or 'id="media-dialog"' not in media:errors.append(f'{VIS_PAGE}: visionneuse dialog absente')
-    if 'assets/js/mediatheque.js' not in media:errors.append(f'{VIS_PAGE}: script de la visionneuse absent')
+        if asset not in cases:errors.append(f'{CASES_PAGE}: visuel absent {asset}')
+    if '<dialog ' not in cases or 'id="media-dialog"' not in cases:errors.append(f'{CASES_PAGE}: visionneuse dialog absente')
+    if 'assets/js/mediatheque.js' not in cases:errors.append(f'{CASES_PAGE}: script de la visionneuse absent')
+    # Corpus des activités : sur Actualités & perspectives.
+    if 'data-activites-grid' not in act_page:errors.append(f'{NEWS}: corpus activités absent')
+    if 'assets/js/activites-bluewave.js' not in act_page:errors.append(f'{NEWS}: script des activités absent')
+    # Les trois cas d'application sont ancrés et marqués non contractuels.
+    for anchor in ('tpm','suez','port-lagune'):
+        if f'id="{anchor}"' not in cases:errors.append(f'{CASES_PAGE}: ancre de cas absente {anchor}')
+    if cases.count('non contractuel')<2:errors.append(f'{CASES_PAGE}: marquage non contractuel insuffisant')
+    for claim in ('Aucune relation commerciale ou contractuelle','ni clientes, ni partenaires'):
+        if claim not in cases:errors.append(f'{CASES_PAGE}: réserve explicite absente {claim}')
+    # Noms conservés pour les contrôles anti-sur-déclaration plus bas : le corpus
+    # des activités est servi par Actualités & perspectives, et toute page qui ne
+    # le sert pas ne doit en porter ni la mention ni les relations non établies.
+    ACT_PAGE=NEWS
+    OTHER_PAGES=tuple((p,(ROOT/p).read_text(encoding='utf-8')) for p in (CASES_PAGE,*REDIRECTED))
     # Actualités : page, données et règles de sélection
     news_page=(ROOT/'actualites.html').read_text(encoding='utf-8')
     news_js=(ROOT/'assets/js/actualites.js').read_text(encoding='utf-8')
     index_text=(ROOT/'index.html').read_text(encoding='utf-8')
     for required in [
-      '<title>Actualités &amp; veille maritime | BlueWave Solutions</title>',
+      '<title>Actualités &amp; perspectives | BlueWave Solutions</title>',
+      'BlueWave Perspectives',
       'Veille maritime & littorale',
       'Les signaux à suivre pour comprendre les transformations de la mer et du littoral.',
     ]:
@@ -354,13 +373,13 @@ def main():
     for asset in ('assets/css/activites-bluewave.css','assets/js/activites-bluewave.js'):
         if asset not in act_page:errors.append(f'{ACT_PAGE}: ressource du corpus activités absente {asset}')
     # La mention publique n'a de sens que là où le corpus est servi.
-    for page,text_ in ((HUB_PAGE,hub),(VIS_PAGE,media)):
+    for page,text_ in OTHER_PAGES:
         if ACT_NOTICE in text_:errors.append(f'{page}: mention du corpus activités hors de sa page')
     # Aucun résidu du corpus personnel dans la Médiathèque ni dans les fichiers qu'elle sert.
     # Portée volontairement limitée : le lien vers le site personnel du fondateur sur
     # a-propos.html est un élément canonique préexistant, vérifié plus haut, et reste légitime.
     served=[ROOT/'assets/js/activites-bluewave.js',ROOT/'assets/css/activites-bluewave.css',ACT_DATA]
-    mediatheque_blob='\n'.join([hub,media,act_page]+[f.read_text(encoding='utf-8') for f in served if f.is_file()])
+    mediatheque_blob='\n'.join([act_page,cases]+[text_ for _,text_ in OTHER_PAGES]+[f.read_text(encoding='utf-8') for f in served if f.is_file()])
     for marker in OBY_FORBIDDEN:
         if marker.casefold() in mediatheque_blob.casefold():errors.append(f'Médiathèque: résidu du corpus personnel {marker}')
     for path in (ROOT/'assets/img').rglob('*'):
@@ -390,7 +409,7 @@ def main():
         if 'utilisees.has' not in js_act:errors.append('activites-bluewave.js: filtrage des catégories non utilisées absent')
         for marker in ACT_FORBIDDEN:
             if marker.casefold() in raw.casefold():errors.append(f'corpus activités: relation non établie {marker}')
-            for page,text_ in ((HUB_PAGE,hub),(VIS_PAGE,media),(ACT_PAGE,act_page)):
+            for page,text_ in OTHER_PAGES+((ACT_PAGE,act_page),):
                 if marker.casefold() in text_.casefold():errors.append(f'{page}: relation non établie {marker}')
         for marker in ACT_PRESENCE:
             if marker.casefold() in raw.casefold():errors.append(f'corpus activités: présence ou tiers non établi {marker}')

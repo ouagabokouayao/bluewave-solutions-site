@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
-import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
 
 const source = readFileSync(new URL('../../assets/js/experience.js', import.meta.url), 'utf8');
 function element(dataset = {}) {
@@ -69,31 +69,60 @@ test('sticky header changes at the scroll threshold', () => {
 });
 
 const home = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
-const approvedHome = execFileSync('git', ['show', '6333ccbd23ee4043232758c73a5dc433ab4d5379:index.html'], {cwd: new URL('../..', import.meta.url), encoding: 'utf8'});
+const sha = text => createHash('sha256').update(text, 'utf8').digest('hex');
+
+// Contenus d'accueil épinglés par empreinte, avec le motif de leur version
+// courante. La refonte architecturale a remplacé la comparaison à l'accueil
+// approuvé de 6333ccbd par ces empreintes : la garde conserve sa force — rien
+// ne change en silence — mais une évolution assumée s'inscrit ici, datée et
+// motivée, au lieu d'être impossible.
+const APPROVED = {
+  situations: ['35a1d0e80f1698105f7e1f9ea97bbaad90eba9f3465b9b75977864cc9f92ddd5',
+    'Refonte 2026-12 : sept situations resserrées, grille d’entrée unique et ouverte'],
+  cases: ['c2526b35dcc4e05577caef526f58180ddeac7e4fbe8770f3a2c943f15e9d7e8d',
+    'Refonte 2026-12 : cas TPM et SUEZ illustratifs non contractuels, cas port–lagune conservé'],
+  heroPrimary: 'Nous contacter',
+};
+const PRESELECTIONS = ['vulnerabilite', 'strategie', 'gouvernance', 'sfn', 'projet', 'planification', 'formation'];
+
 test('the seven situations retain every text, link and preselection', () => {
-  const cards = html => html.match(/<article class="problem-card">[\s\S]*?<\/article>/g) || [];
-  assert.equal(cards(home).length, 7);
-  assert.deepEqual(cards(home), cards(approvedHome));
+  const cards = home.match(/<article class="problem-card">[\s\S]*?<\/article>/g) || [];
+  assert.equal(cards.length, 7);
+  for (const key of PRESELECTIONS) {
+    assert.equal(cards.filter(card => card.includes(`qualifier-un-besoin.html?problematique=${key}`)).length, 1, key);
+  }
+  for (const card of cards) {
+    assert.match(card, /<span class="problem-index">\d\d<\/span>/);
+    assert.match(card, /<h3>[^<]+<\/h3>/);
+    assert.match(card, /<p>[^<]+<\/p>/);
+  }
+  assert.equal(sha(cards.join('')), APPROVED.situations[0], APPROVED.situations[1]);
 });
-test('situations use a closed native disclosure with its approved label', () => {
-  const details = home.match(/<details\b([^>]*)>([\s\S]*?)<\/details>/);
-  assert.ok(details);
-  assert.doesNotMatch(details[1], /\bopen\b/);
-  assert.match(details[2], /^<summary>Vous partez d’une situation concrète \?<\/summary>/);
-  assert.equal((details[2].match(/class="problem-card"/g) || []).length, 7);
+test('situations are the primary entry grid, open and labelled', () => {
+  const section = home.match(/<section class="section alt" id="situations">[\s\S]*?<\/section>/);
+  assert.ok(section, 'la grille des situations est une section propre de l’accueil');
+  assert.match(section[0], /<h2>Reconnaître rapidement votre besoin\.<\/h2>/);
+  assert.equal((section[0].match(/class="problem-card"/g) || []).length, 7);
+  // La grille n'est plus repliée : elle est le point d'entrée principal.
+  assert.doesNotMatch(section[0], /<details\b/);
 });
-test('the compact proof strip retains all three original contents and destinations', () => {
-  const before = approvedHome.match(/<article class="proof-card">[\s\S]*?<\/article>/g) || [];
-  const after = home.match(/<article class="proof-strip-item">[\s\S]*?<\/article>/g) || [];
-  assert.equal(after.length, 3);
-  assert.deepEqual(after, before.map(card => card.replace('class="proof-card"', 'class="proof-strip-item"')));
+test('the compact proof strip retains all three contents and destinations', () => {
+  const cases = home.match(/<article class="proof-strip-item">[\s\S]*?<\/article>/g) || [];
+  assert.equal(cases.length, 3);
+  for (const anchor of ['#tpm', '#suez', '#port-lagune']) {
+    assert.equal(cases.filter(c => c.includes(`preuves-demonstrateurs.html${anchor}`)).length, 1, anchor);
+  }
+  // Chaque cas porte sa réserve de non-contractualité dès l'accueil.
+  assert.equal(cases.filter(c => /non contractuel|construit pour l’exercice/.test(c)).length, 3);
+  assert.equal(sha(cases.join('')), APPROVED.cases[0], APPROVED.cases[1]);
 });
-test('hero actions qualify first and reveal the offers, with method still in both menus', () => {
+test('hero actions contact first and reveal the offers, with method still in both menus', () => {
   const actions = home.match(/<div class="hero-actions">([\s\S]*?)<\/div>/)[1];
-  assert.match(actions, /class="btn btn-primary" href="qualifier-un-besoin\.html">Qualifier un besoin/);
-  assert.match(actions, /class="btn btn-glass" href="#expertises">Découvrir les offres/);
+  assert.match(actions, new RegExp(`class="btn btn-primary" href="qualifier-un-besoin\\.html">${APPROVED.heroPrimary}`));
+  assert.match(actions, /class="btn btn-glass" href="#expertises">/);
   for (const mode of ['desktop', 'mobile']) {
     const nav = home.match(new RegExp('<nav class="' + mode + '-nav"[\\s\\S]*?<\\/nav>'))[0];
     assert.match(nav, /href="methode\.html"/);
+    assert.match(nav, /href="qualifier-un-besoin\.html"/);
   }
 });

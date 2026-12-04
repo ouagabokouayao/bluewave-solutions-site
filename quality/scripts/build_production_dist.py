@@ -256,9 +256,11 @@ def build(indexable=False, leads=False, events=False, token=None, campaigns=(), 
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(SOURCE, OUT)
+    # Surface servie contrôlée en nombre : 22 pages depuis la refonte 2026-12,
+    # qui ajoute accueil.html en redirection de l'ancienne page d'accueil.
     pages = sorted(OUT.glob('*.html'))
-    if len(pages) != 21:
-        raise ValueError(f'21 pages attendues, {len(pages)} trouvées')
+    if len(pages) != 22:
+        raise ValueError(f'22 pages attendues, {len(pages)} trouvées')
     for page in pages:
         document = page.read_text(encoding='utf-8')
         if document.count(OLD) < 2:
