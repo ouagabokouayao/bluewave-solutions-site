@@ -48,7 +48,7 @@ Ces enregistrements se recopient dans Cloudflare si la zone y migre (`serverless
 
 ## Signatures
 
-`private/prepublication/brand/contact-kit/signatures-v2/` contient une signature HTML pour `contact`, `direction`, `projets` et `partenariats`. Elles reprennent le logo officiel, la palette (#0A2540, #005BAA, #00A6A6), la signature « Comprendre la mer. Éclairer la décision. » et la mention « SASU en cours de constitution ».
+`private/prepublication/brand/contact-kit/signatures-v2/` contient une signature HTML pour `contact`, `direction`, `projets` et `partenariats`. Elles reprennent le logo officiel, la palette (#0A2540, #005BAA, #00A6A6), la signature « Comprendre la mer. Éclairer la décision. » et la mention « SASU au capital de 1 000 € · RCS Marseille 132 815 812 ».
 
 Elles restent marquées `TEMP — DO NOT PUBLISH` : le logo se charge depuis `https://www.bluewavesolutions.fr/`, qui n'est pas encore servi en HTTPS. Aucune ne contient de téléphone ni d'image de suivi.
 

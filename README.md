@@ -191,7 +191,7 @@ python quality/scripts/verify_manifest.py
 
 ## Mentions légales et données personnelles
 
-`mentions-legales.html` identifie l'éditeur, le directeur de la publication et l'hébergement technique, et énonce ce qui n'est pas encore acquis : aucun SIREN, SIRET, RCS, Kbis, numéro de TVA, capital libéré, immatriculation ni agrément n'est affiché tant que les justificatifs correspondants n'existent pas. La page porte également la doctrine de propriété intellectuelle : les organismes et événements cités le sont à titre contextuel, sans revendication sur des marques ou contenus tiers.
+`mentions-legales.html` identifie l'éditeur, le directeur de la publication et l'hébergement technique, avec les mentions de la société immatriculée : forme, capital, numéro RCS, siège et représentant légal. Le numéro de TVA intracommunautaire et le téléphone ne sont affichés qu'une fois confirmés. La page porte également la doctrine de propriété intellectuelle : les organismes et événements cités le sont à titre contextuel, sans revendication sur des marques ou contenus tiers.
 
 `politique-confidentialite.html` décrit l'état technique réel : aucune transmission automatisée, aucun traceur BlueWave, aucun assistant, le message étant préparé localement puis envoyé par l'utilisateur depuis sa propre messagerie. Elle nomme le responsable du traitement, les finalités, les bases juridiques, les données, les destinataires, les durées de conservation, les droits et la voie de réclamation. Elle distingue explicitement ce que BlueWave met en œuvre du traitement technique relevant de l'hébergeur.
 

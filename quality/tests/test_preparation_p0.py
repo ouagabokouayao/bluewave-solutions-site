@@ -164,7 +164,7 @@ class Messagerie(unittest.TestCase):
             self.assertIn(f'mailto:{path.stem}@bluewavesolutions.fr', text)
             self.assertEqual(re.findall(r'<img [^>]*src="([^"]+)"', text), ['https://www.bluewavesolutions.fr/assets/img/brand/logo/logo-bluewave-horizontal-officiel.png'])
             self.assertIn('alt="BlueWave Solutions"', text)
-            for required in ('Comprendre la mer. Éclairer la décision.', 'SASU en cours de constitution', '#0A2540', '#005BAA', '#00A6A6'):
+            for required in ('Comprendre la mer. Éclairer la décision.', 'SASU au capital de 1 000 € · RCS Marseille 132 815 812', '#0A2540', '#005BAA', '#00A6A6'):
                 self.assertIn(required, text)
             self.assertNotRegex(text, r'tel:|@gmail|\\+33')
 
@@ -183,7 +183,7 @@ class Perspectives(unittest.TestCase):
         self.assertIn('max-width:600px', text)
         self.assertIn('@media (max-width: 620px)', text)
         self.assertEqual(len(re.findall(r'<img ', text)), 1, 'aucune image de suivi')
-        self.assertIn('SASU en cours de constitution', text)
+        self.assertIn('SASU au capital de 1 000 € · RCS Marseille 132 815 812', text)
 
     def test_archive_vide_ne_publie_rien(self):
         archive = json.loads(build.PERSPECTIVES_ARCHIVE.read_text(encoding='utf-8'))

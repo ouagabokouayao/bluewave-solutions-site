@@ -235,8 +235,6 @@ def privacy(document, leads, events, traffic, newsletter=False):
         'échéant, auprès des prestataires effectivement utilisés, puis vous informe des suites '
         'données. Aucune suppression automatique n’est présentée comme opérationnelle.</p>'
         '<p>Cette politique sera mise à jour avant toute activation d’un traitement distant.</p>')
-    document = document.replace('Politique de confidentialité du site BlueWave Solutions en phase de préactivation.',
-        'Traitement des données du site BlueWave Solutions et des demandes de contact.')
     return document
 
 
@@ -287,18 +285,13 @@ def build(indexable=False, leads=False, events=False, token=None, campaigns=(), 
         if page.name == 'politique-confidentialite.html':
             document = privacy(document, leads, events, bool(token), newsletter)
         if page.name == 'mentions-legales.html':
-            document = document.replace('Mentions légales — préactivation', 'Mentions légales')
-            document = document.replace('Cette page est préparée pour la phase de préactivation. Elle sera complétée après immatriculation avant toute activation publique définitive.',
-                'Ces mentions seront complétées après immatriculation sur présentation des justificatifs correspondants.')
             document = article(document, 'Hébergement',
                 '<p>Hébergement technique du site public : Cloudflare Workers et Static Assets, '
                 'services fournis par Cloudflare, Inc., 101 Townsend St., San Francisco, '
                 'CA 94107, États-Unis. Téléphone : +1 888 993 5273.</p>')
             document = article(document, 'Publication',
-                '<p>Le site est public et indexable. Les mentions légales seront complétées après '
-                'immatriculation sur justificatifs.</p>' if indexable else
-                '<p>Le site reste non indexable pendant sa préparation. Les mentions légales '
-                'seront complétées après immatriculation sur justificatifs.</p>')
+                '<p>Le site est public et indexable.</p>' if indexable else
+                '<p>Le site reste non indexable pendant sa préparation.</p>')
         if newsletter and page.name == 'actualites.html':
             if document.count(CLOSED_NEWSLETTER_NOTE) != 1:
                 raise ValueError('Mention de fermeture absente ou répétée des actualités')

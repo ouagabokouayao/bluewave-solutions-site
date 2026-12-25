@@ -26,6 +26,8 @@ test('Commercial readiness: five complete offers, two entry formats, seven train
   }
   for (const page of [solutions, formation]) {
     assert.match(page, /name="robots" content="noindex, nofollow"/);
-    assert.doesNotMatch(page, /(?:\d[\d\s.,]*\s*(?:€|EUR)|prix\s*:\s*\d)/i);
+    // Le capital social du pied de page est une mention légale, pas un prix.
+    const offre = page.replace(/<p class="legal-status">[^<]*<\/p>/, '');
+    assert.doesNotMatch(offre, /(?:\d[\d\s.,]*\s*(?:€|EUR)|prix\s*:\s*\d)/i);
   }
 });

@@ -110,7 +110,8 @@ await check('aucun texte interne visible sur les pages', async () => {
     const match = text.match(INTERNAL_TEXT);
     if (match) found.push(`${name}: ${match[0]}`);
     if (!text.includes('bluewavesolutions3399@gmail.com')) found.push(`${name}: adresse de contact absente`);
-    if (!text.includes('SASU en cours de constitution')) found.push(`${name}: statut juridique absent`);
+    if (!text.includes('SASU au capital de 1 000 € · RCS Marseille 132 815 812')) found.push(`${name}: statut juridique absent`);
+    if (text.includes('en cours de constitution')) found.push(`${name}: statut juridique périmé`);
   }
   await ctx.close();
   assert.deepEqual(found, []);

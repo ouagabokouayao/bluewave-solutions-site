@@ -8,15 +8,19 @@
   "approved_at": null,
   "identite": {
     "raison_sociale": "BlueWave Solutions",
-    "forme_juridique_mention": "SASU en cours de constitution",
+    "forme_juridique_mention": "SASU au capital de 1 000 € · RCS Marseille 132 815 812",
     "nature_activite": "Bureau d’études · conseil · recherche appliquée",
     "domaines": "Mer, littoral, gouvernance maritime, environnement côtier, économie bleue",
     "ville_base": "Marseille",
-    "pays": "France"
+    "pays": "France",
+    "capital_social": "1 000 €",
+    "rcs": "RCS Marseille 132 815 812",
+    "date_immatriculation": "2026-12-11",
+    "source_identification": "Extrait Kbis du 11 décembre 2026 cité par le business plan IMM du 15 décembre 2026 ; siège selon la synthèse INPI et le contrat de domiciliation. Rapprochement direct avec l'original du Kbis à faire par 04B."
   },
   "personne": {
     "nom_public": "Bokoua Yao OUAGA",
-    "fonction_affichee": "Fondateur",
+    "fonction_affichee": "Président",
     "mentions_interdites": [
       "statut doctoral",
       "affiliation universitaire",
@@ -27,7 +31,7 @@
   "coordonnees": {
     "email": "bluewavesolutions3399@gmail.com",
     "telephone": null,
-    "adresse_postale": null,
+    "adresse_postale": "55 rue Grignan, 13006 Marseille, France",
     "site_web_provisoire": "https://ouagabokouayao.github.io/bluewave-solutions-site/",
     "domaine_definitif": "bluewavesolutions.fr",
     "note_domaine": "Domaine détenu chez OVH. Site non publié et adresses @bluewavesolutions.fr non créées : l'adresse Gmail reste la seule en service. Voir serverless/MESSAGERIE.md."
@@ -44,14 +48,11 @@
   },
   "faits_non_etablis": [
     "Aucun numéro de téléphone professionnel n'est arbitré.",
-    "Aucune adresse postale d'établissement n'est arrêtée : la société est en cours de constitution.",
     "Aucun nom de domaine définitif n'est confirmé en production.",
-    "Aucun numéro d'identification d'entreprise n'existe à ce jour."
+    "Aucun numéro de TVA intracommunautaire n'est confirmé pour affichage."
   ],
   "a_arbitrer_par_le_fondateur": [
     "Nom de domaine définitif et URL publique canonique.",
-    "Numéro de téléphone professionnel à faire figurer, ou absence assumée.",
-    "Adresse du siège après immatriculation.",
-    "Ajout des mentions légales obligatoires de signature après immatriculation : dénomination, forme, capital, siège, numéro d'identification."
+    "Numéro de téléphone professionnel à faire figurer, ou absence assumée."
   ]
 }

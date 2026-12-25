@@ -305,7 +305,7 @@ pendant un repli : ils relèvent d'un mandat distinct concernant la messagerie.
 | BlueWave Perspectives | double opt-in, jetons opaques, préférences, retrait et supervision prêts et testés en simulation ; canal fermé | décider l'ouverture, faire valider les mentions par 04B, essayer le transport sur un compte Brevo de test |
 | Objets Brevo | inventoriés, non créés | créer et fournir les identifiants |
 | Ressources Cloudflare | aucune | créer bases, secrets, Turnstile, route |
-| Immatriculation | « SASU en cours de constitution » | compléter les mentions sur justificatifs |
+| Immatriculation | SASU immatriculée (RCS Marseille 132 815 812) ; mentions du site mises à jour | ajouter TVA intracommunautaire et téléphone une fois confirmés |
 
 ---
 
