@@ -546,8 +546,8 @@
   },
   {
     "path": "quality/scripts/check_home_conservation.py",
-    "sha256": "74b9063b32074c87c5e4151606596dffd23a5928a44a82b5b4d11f8e212f3ea3",
-    "bytes": 19826
+    "sha256": "65226150b71cff03459bb2fb7626d8a44a150e22aa688d9f1246692427700766",
+    "bytes": 19667
   },
   {
     "path": "quality/scripts/check_preactivation.py",
