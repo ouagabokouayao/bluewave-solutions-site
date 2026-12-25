@@ -29,6 +29,8 @@ AUTHORIZED_REMOVALS = {
 # Correctifs 02 du 15/10/2026 : chaque fichier ne peut différer du socle que
 # dans sa version exacte épinglée ici. Toute autre modification échoue.
 AUTHORIZED_VERSIONS = {
+    'serverless/bluewave-leads/tests/a01.test.mjs': ('5ec4726a24cf5150d66b68b062abd29c2e497e00333c3b67267b5a19df556391',
+        'Test A01 : horloge figée pour la reprise, la conservation de 30 jours expirait avec le calendrier réel (25/12)'),
     'serverless/bluewave-leads/tests/commercial-readiness.test.mjs': ('8e515ab61be807eff7f3e017a920271b792d81c1becfe2486b06da7a87c36507',
         'Post-immatriculation : capital social du pied de page exclu du contrôle des prix (25/12)'),
     'private/prepublication/brand/contact-kit/contact-signature-html-v1.html': ('a63fb6050dbe188274a7cbba407aa476dfbc473332c06a9694818b8f25e5b446',

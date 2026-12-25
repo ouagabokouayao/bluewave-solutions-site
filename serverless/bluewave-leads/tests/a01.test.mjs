@@ -105,7 +105,8 @@ test('A01 E2E : 201 PARTIAL_FAILURE, DRY RUN puis reprise de notification seule'
     assert.equal(row.delivery_status,'PARTIAL_FAILURE');assert.equal(row.ack_status,'OK');
     assert.deepEqual((await replayDelivery(leads,row.id)).steps,['internal_notification']);
     let replays=0;
-    const opts={environment:env,logger,dryRun:false,fetchImpl:async()=>{replays++;return new Response('{}',{status:201});}};
+    // Horloge figée sur la date de la demande : sans elle, la conservation de 30 jours expire avec le calendrier réel.
+    const opts={environment:env,logger,dryRun:false,now:()=>new Date(stamp),fetchImpl:async()=>{replays++;return new Response('{}',{status:201});}};
     assert.equal((await replayDelivery(leads,row.id,opts)).delivery_status,'DELIVERED');
     await replayDelivery(leads,row.id,opts);assert.equal(replays,1);
   });
