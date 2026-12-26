@@ -58,7 +58,7 @@ d'études, cabinets de conseil et cabinets d'avocats · institutions et bailleur
 
 BlueWave produit de l'analyse documentaire des cadres juridiques et institutionnels,
 **à usage d'aide à la décision**. La représentation, le contentieux et l'avis juridique opposable relèvent des
-professions réglementées, avec lesquelles BlueWave travaille en complémentarité.
+professions réglementées ; BlueWave ne les exerce pas.
 
 BlueWave n'est pas un cabinet d'avocats et ne se présente jamais comme tel. La
 complémentarité possible avec un cabinet porte sur : droit de la mer non réservé,

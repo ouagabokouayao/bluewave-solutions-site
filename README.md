@@ -79,7 +79,7 @@ Le choix entre photographie réelle et visuel éditorial est fait image par imag
 
 Le parcours Collaboration s'adresse à l'écosystème réel : bureaux d'études, cabinets d'avocats, sociétés d'ingénierie, cabinets de conseil, universités, laboratoires et équipes de recherche, ONG, collectivités, ports, programmes, consortiums et experts. Le Project Qualifier ne présélectionne plus de type de structure : le visiteur choisit le sien, et les options `Cabinet de conseil / ingénierie`, `Cabinet d'avocats / conseil juridique` et `Consortium / projet collaboratif` ont été ajoutées.
 
-BlueWave n'est pas un cabinet d'avocats. La représentation, le contentieux et l'avis juridique opposable relèvent des professions réglementées ; BlueWave produit de l'analyse juridique et institutionnelle à usage d'aide à la décision et travaille en complémentarité. `quality_check.py` refuse toute attribution d'acte réservé et n'admet l'expression « avis juridique opposable » que dans la phrase qui l'exclut.
+BlueWave n'est pas un cabinet d'avocats. La représentation, le contentieux et l'avis juridique opposable relèvent des professions réglementées ; BlueWave analyse les cadres réglementaires et institutionnels à usage d'aide à la décision et n'exerce pas ces activités. `quality_check.py` refuse toute attribution d'acte réservé et n'admet l'expression « avis juridique opposable » que dans la phrase qui l'exclut.
 
 ### Entrée événementielle
 

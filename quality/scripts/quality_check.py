@@ -523,7 +523,7 @@ def main():
 
     # Complémentarité avocats : citer la profession sans s’en attribuer les actes réservés.
     BORNE=('La représentation, le contentieux et l’avis juridique opposable relèvent des professions '
-        'réglementées, avec lesquelles BlueWave travaille en complémentarité.')
+        'réglementées ; BlueWave ne les exerce pas.')
     if BORNE not in methode or BORNE not in sol:
         errors.append('borne des professions réglementées absente de methode.html ou solutions.html')
     AVOCAT_INTERDIT=['cabinet d’avocats BlueWave','BlueWave, cabinet d’avocats','avocat BlueWave','notre cabinet',
@@ -586,8 +586,8 @@ def main():
     for requis in ['analyse documentaire des cadres juridiques et institutionnels',
                    'note d’analyse des cadres juridiques et institutionnels']:
         if requis not in methode:errors.append(f'methode.html: formulation retenue absente ({requis})')
-    if 'lecture des cadres juridiques et institutionnels applicables' not in sol:
-        errors.append('solutions.html: lecture des cadres juridiques et institutionnels absente')
+    if 'analyse des textes publics, des compétences et de leur mise en œuvre' not in sol:
+        errors.append('solutions.html: analyse des cadres réglementaires et institutionnels absente')
     # Champs de connaissance conservés.
     if 'droit de la mer' not in ''.join(pages_publiques.values()).casefold():
         errors.append('site: le droit de la mer a disparu des champs de connaissance')
