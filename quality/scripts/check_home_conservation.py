@@ -105,7 +105,7 @@ AUTHORIZED_VERSIONS = {
         'Post-immatriculation : statut juridique et mentions légales (25/12)'),
     'mediatheque-activites.html': ('349a3ea6656ffaf7857f0f731ee7d38bf37b336c698979e7ce324052489e4ae2',
         'Post-immatriculation : statut juridique et mentions légales (25/12)'),
-    'media-intervention.html': ('9856f2b9ccf8e6f370cf840b4a84acb2f4207c6f6ed0fe57a5605c3b6b3f9c08',
+    'media-intervention.html': ('a833b423ab53b29d89dc13be922e1b2a4657a99744e9a137ed8b9b43ca0df868',
         'Textes alignés sur le Kbis : études d’impact, cadres réglementaires, sécurité et sûreté (26/12)'),
     'domaines.html': ('111aec019b2f6f9ed5b2f8a453bd1f89db424ca21b6ff85bd1c126085c252d86',
         'Post-immatriculation : statut juridique et mentions légales (25/12)'),
